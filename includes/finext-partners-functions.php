@@ -28,6 +28,7 @@ function finext_partners_create_table(){
     dbDelta($sql);
 }
 
+
 function finext_partners_deactivation(){
     global $wpdb;
     $table_name = $wpdb->prefix . 'finext_partners';

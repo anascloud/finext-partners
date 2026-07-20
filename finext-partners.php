@@ -14,3 +14,4 @@ register_activation_hook(__FILE__, 'finext_partners_activation');
 register_deactivation_hook(__FILE__, 'finext_partners_deactivation');
 require_once(__DIR__ . '/includes/finext-partners-functions.php');
 require_once(__DIR__ . '/includes/finext-partners-post-types.php');
+require_once(__DIR__ . '/includes/finext-acf-fields.php');
