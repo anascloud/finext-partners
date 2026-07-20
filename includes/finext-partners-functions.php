@@ -3,6 +3,7 @@
 if(!defined('ABSPATH')) exit;
 
 function finext_partners_activation(){
+    register_finext_partners_post_types();
     finext_partners_create_table();
     flush_rewrite_rules();
 }
