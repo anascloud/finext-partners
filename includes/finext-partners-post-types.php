@@ -41,3 +41,28 @@ function register_finext_partners_post_types(){
     register_post_type('partners', $options);
 }
 add_action('init', 'register_finext_partners_post_types');
+
+function register_partner_service_tax() {
+    $labels = array(
+        'name'          => 'Services',
+        'singular_name' => 'Service',
+        'menu_name'     => 'Services',
+        'all_items'     => 'All Services',
+        'add_new_item'  => 'Add New Service',
+        'edit_item'     => 'Edit Service',
+        'view_item'     => 'View Service',
+        'search_items'  => 'Search Services',
+        'not_found'     => 'No services found.',
+    );
+
+    $options = array(
+        'labels'       => $labels,
+        'public'       => true,
+        'hierarchical' => true,
+        'show_in_rest' => true,
+        'rewrite'      => array('slug' => 'partner-services'),
+    );
+
+    register_taxonomy('partner_service', 'partners', $options);
+}
+add_action('init', 'register_partner_service_tax');
