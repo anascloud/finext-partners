@@ -36,3 +36,13 @@ function finext_partners_deactivation(){
     $wpdb->query($sql);
     flush_rewrite_rules();
 }
+
+function finext_partnerts_scripts() {
+    wp_enqueue_style('bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css');
+}
+
+function get_partners() {
+    ob_start();
+    the_partners_listing();
+    return ob_get_clean();
+}
