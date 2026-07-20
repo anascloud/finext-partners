@@ -26,3 +26,11 @@ function finext_partners_create_table(){
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     dbDelta($sql);
 }
+
+function finext_partners_deactivation(){
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'finext_partners';
+    $sql = "TRUNCATE TABLE $table_name;";
+    $wpdb->query($sql);
+    flush_rewrite_rules();
+}
